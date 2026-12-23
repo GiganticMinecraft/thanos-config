@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4](https://github.com/GiganticMinecraft/thanos-config/compare/v1.0.3...v1.0.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **store:** serve blocks older than 29 days, not newer ([aa95a39](https://github.com/GiganticMinecraft/thanos-config/commit/aa95a39fd6c6b01062936ffcb42d3b1b058d4395))
+* **store:** serve blocks older than 29 days, not newer ([b43f85e](https://github.com/GiganticMinecraft/thanos-config/commit/b43f85edd212e5c323e9e5907fd729d22dbbc139))
+
 ## [1.0.3](https://github.com/GiganticMinecraft/thanos-config/compare/v1.0.2...v1.0.3) (2026-12-23)
 
 

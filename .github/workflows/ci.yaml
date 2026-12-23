@@ -31,3 +31,13 @@ jobs:
 
       - name: Render main.jsonnet
         run: jsonnet main.jsonnet > /dev/null
+
+      # Renovate は GitHub Releases を見て版を選ぶが、イメージが quay.io に無いリリースも
+      # ある (v0.42.1、v0.42.3)。そのまま automerge されないよう、pull できることを確かめる
+      - name: Check that the images exist
+        run: |
+          images=$(jsonnet main.jsonnet | jq -er '[.[].spec.template.spec.containers[]?.image] | unique | if length > 0 then .[] else error("no images found") end')
+          for image in $images; do
+            echo "$image"
+            docker manifest inspect "$image" > /dev/null
+          done

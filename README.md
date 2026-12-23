@@ -8,8 +8,8 @@
 (kube-thanos は最新 release が 2022 年で実質的にメンテが止まっているため)。
 
 直接の上流とみなすのは [Thanos 公式](https://github.com/thanos-io/thanos) の
-コマンドラインフラグ仕様で、`quay.io/thanos/thanos` の image tag を Renovate の
-docker manager が追って PR を出す。
+コマンドラインフラグ仕様で、Renovate が GitHub Releases を追って
+`quay.io/thanos/thanos` の image tag を上げる PR を出す。
 
 ## どこから読まれるか
 

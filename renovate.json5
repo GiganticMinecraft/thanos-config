@@ -5,9 +5,21 @@
   extends: [
     'github>GiganticMinecraft/renovate-config',
   ],
+  packageRules: [
+    {
+      // release-please は chore ではリリースを切らず、seichi_infra が参照する tag が
+      // 進まないので、Thanos 本体の更新は fix にする
+      matchPackageNames: [
+        'thanos-io/thanos',
+      ],
+      semanticCommitType: 'fix',
+    },
+  ],
   customManagers: [
-    // jsonnet ファイル内の `quay.io/thanos/thanos:vX.Y.Z` を docker datasource で追跡する。
+    // jsonnet ファイル内の `quay.io/thanos/thanos:vX.Y.Z` を追跡する。
     // これがこの repo における唯一の上流追従ポイント。
+    // quay.io は Renovate に公開日時を返さず、preset の minimumReleaseAge (7 days) を
+    // 満たせないまま保留になるので、公開日時が取れる GitHub Releases を見る。
     {
       customType: 'regex',
       managerFilePatterns: [
@@ -16,7 +28,8 @@
       matchStrings: [
         "image:\\s*'(?<depName>quay\\.io/thanos/thanos):(?<currentValue>v[\\d.]+)'",
       ],
-      datasourceTemplate: 'docker',
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'thanos-io/thanos',
       versioningTemplate: 'semver',
     },
     // CI workflow が download する go-jsonnet と kubeconform のバージョンを追跡

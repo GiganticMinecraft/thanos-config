@@ -3,12 +3,12 @@
 // 上流 kube-thanos (thanos-io/kube-thanos) の release が長期間止まっており、
 // vendor して追従するのが現実的でないため、Thanos 公式のフラグ仕様だけを
 // 直接の上流とみなして必要最小限の構成をここで宣言する。
-// 上流追従は Renovate の docker manager が `quay.io/thanos/thanos` の
-// image tag を見て PR を出す形で機械化される。
+// 上流追従は Renovate が thanos-io/thanos の GitHub Releases を見て
+// `quay.io/thanos/thanos` の image tag を上げる PR を出す形で機械化される。
 
 local cfg = {
   namespace: 'monitoring',
-  image: 'quay.io/thanos/thanos:v0.41.0',
+  image: 'quay.io/thanos/thanos:v0.42.5',
   storageClassName: 'synology-iscsi-storage',
 
   // kube-prometheus-stack の Thanos sidecar が使っている Garage S3 への

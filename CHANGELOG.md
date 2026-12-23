@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3](https://github.com/GiganticMinecraft/thanos-config/compare/v1.0.2...v1.0.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update Thanos to v0.42.5 ([78ca68b](https://github.com/GiganticMinecraft/thanos-config/commit/78ca68bef61161108f81077f145914cddfee27e5))
+* **deps:** update Thanos to v0.42.5 ([c87b2b7](https://github.com/GiganticMinecraft/thanos-config/commit/c87b2b78ba530d3df66438e3728938d0dd6f46f7))
+
 ## [1.0.2](https://github.com/GiganticMinecraft/thanos-config/compare/v1.0.1...v1.0.2) (2026-10-15)
 
 

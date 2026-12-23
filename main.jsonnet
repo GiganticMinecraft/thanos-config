@@ -39,13 +39,13 @@ local cfg = {
   // が揃って OOMKilled され、S3 書き込みが止まった。
   //
   // - seriesMaxConcurrency: Series 呼び出しの同時実行数 (Thanos 既定 20)。
-  // - minTime: Prometheus 本体の retention (kube-prometheus-stack 側で 30d)
+  // - maxTime: Prometheus 本体の retention (kube-prometheus-stack 側で 30d)
   //   の内側は sidecar が返せるので、Store Gateway は retention より古い
   //   ブロックだけを担当させる。1 日の重なりを残し、retention 境界付近で
   //   どちらからも返らない時間帯が出ないようにする。
   store: {
     seriesMaxConcurrency: 5,
-    minTime: '-29d',
+    maxTime: '-29d',
   },
 };
 
@@ -266,7 +266,7 @@ local store = {
               '--objstore.config=$(OBJSTORE_CONFIG)',
               '--ignore-deletion-marks-delay=24h',
               '--store.grpc.series-max-concurrency=%d' % cfg.store.seriesMaxConcurrency,
-              '--min-time=' + cfg.store.minTime,
+              '--max-time=' + cfg.store.maxTime,
             ],
             env: objstoreEnv,
             ports: [
